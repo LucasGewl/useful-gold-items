@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "ca.usefulgold.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"LivingEntityEquipmentMixin",
+		"PlayerEntityEquipmentMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
