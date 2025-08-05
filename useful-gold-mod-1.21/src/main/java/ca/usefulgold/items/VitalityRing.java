@@ -23,8 +23,14 @@ public class VitalityRing extends Equipment{
         if (holder.getWorld().isClient){
             UsefulGoldMod.LOGGER.info("Holder in client world");
         }
+        else{
+            UsefulGoldMod.LOGGER.info("Holder in a server world");
+        }
         if (holder.getWorld().getServer() != null){
             UsefulGoldMod.LOGGER.info("Holder has a server");
+        }
+        else{
+            UsefulGoldMod.LOGGER.info("Holder has no server");
         }
         UsefulGoldMod.LOGGER.info("Health now: {}", holder.getHealth());
     }

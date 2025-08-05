@@ -33,11 +33,11 @@ public class LivingEntityEquipmentMixin {
             ((Equipment) item).removeBuffFromPlayer();
         }
     }
-
-    @Inject(at = @At("HEAD"), method = "sendPickup")
-    private void pickup_equipment(Entity item, int count, CallbackInfo ci){
-        UsefulGoldMod.LOGGER.info("Picked up: {}", ci.toString());
-
-    }
+//
+//    @Inject(at = @At("TAIL"), method = "sendPickup")
+//    private void pickup_equipment(Entity item, int count, CallbackInfo ci){
+//        UsefulGoldMod.LOGGER.info("Picked up: {}", item);
+//
+//    }
 
 }
