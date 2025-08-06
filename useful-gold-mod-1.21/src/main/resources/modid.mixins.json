@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"LivingEntityEquipmentMixin",
-		"ServerPlayerEntityEquipmentMixin"
+		"ServerPlayerEntityEquipmentMixin",
+		"VitalityRingDeathProtectionMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

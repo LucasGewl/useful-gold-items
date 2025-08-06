@@ -9,9 +9,12 @@ import net.minecraft.entity.player.PlayerEntity;
 
 public class VitalityRing extends Equipment{
     // to change health given, change amplifier. hearts given = amiplifier + 1
+    int max_preventions = 5;
+    int remaining_death_preventions;
     StatusEffectInstance vitality_effect = new StatusEffectInstance(UsefulGoldEffects.VITALITY, -1, 0);
     public VitalityRing(Settings settings){
         super(settings);
+        this.remaining_death_preventions = this.max_preventions;
     }
 
     public void applyBuff(PlayerEntity holder){
@@ -20,23 +23,11 @@ public class VitalityRing extends Equipment{
         }
         UsefulGoldMod.LOGGER.info("Health was: {}", holder.getHealth());
         holder.addStatusEffect(vitality_effect);
-        if (holder.getWorld().isClient){
-            UsefulGoldMod.LOGGER.info("Holder in client world");
-        }
-        else{
-            UsefulGoldMod.LOGGER.info("Holder in a server world");
-        }
-        if (holder.getWorld().getServer() != null){
-            UsefulGoldMod.LOGGER.info("Holder has a server");
-        }
-        else{
-            UsefulGoldMod.LOGGER.info("Holder has no server");
-        }
         UsefulGoldMod.LOGGER.info("Health now: {}", holder.getHealth());
     }
 
     @Override
-    public void tickBuff(PlayerEntity holder) {
+    public void tickBuff() {
 
     }
 
@@ -51,4 +42,29 @@ public class VitalityRing extends Equipment{
         UsefulGoldMod.LOGGER.info("Health now: {}", holder.getHealth());
 
     }
+
+    public void prevent_death(){
+        if (this.remaining_death_preventions > 0){
+            this.get_holder().setHealth(1.0f);
+            this.remaining_death_preventions -= 1;
+        }
+    }
+
+    public int get_remaining_death_preventions(){
+        return this.remaining_death_preventions;
+    }
+
+    public void set_remaining_death_preventions(int new_value){
+        this.remaining_death_preventions = new_value;
+    }
+
+    public int get_max_preventions(){
+        return this.max_preventions;
+    }
+
+    public void set_max_preventions(int new_value){
+        this.max_preventions = new_value;
+    }
+
+
 }

@@ -12,7 +12,7 @@ public abstract class Equipment extends Item {
         super(settings);
     }
 
-    public boolean get_buff_applied(){
+    public boolean is_buff_applied(){
         return buff_applied;
     }
 
@@ -42,7 +42,7 @@ public abstract class Equipment extends Item {
     }
 
     public abstract void applyBuff(PlayerEntity holder);
-    public abstract void tickBuff(PlayerEntity holder);
+    public abstract void tickBuff();
     public abstract void removeBuff(PlayerEntity holder);
 
 }

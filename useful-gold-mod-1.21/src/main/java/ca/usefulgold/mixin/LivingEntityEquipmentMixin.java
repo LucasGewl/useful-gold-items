@@ -8,6 +8,7 @@ import net.minecraft.entity.ItemEntity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -22,22 +23,9 @@ public class LivingEntityEquipmentMixin {
         Item item = stack.getItem();
         UsefulGoldMod.LOGGER.info(stack.toString());
         if(item instanceof Equipment){
-            UsefulGoldMod.LOGGER.info("Removed buff from player in mixin");
-            if (((Equipment) item).get_holder().getWorld() instanceof ServerWorld){
-                UsefulGoldMod.LOGGER.info("Drop from Inventory is server side");
+            if (((Equipment) item).get_holder() instanceof ServerPlayerEntity){
+                ((Equipment) item).removeBuffFromPlayer();
             }
-            else{
-                UsefulGoldMod.LOGGER.info("Drop from Inventory is client side");
-            }
-
-            ((Equipment) item).removeBuffFromPlayer();
         }
     }
-//
-//    @Inject(at = @At("TAIL"), method = "sendPickup")
-//    private void pickup_equipment(Entity item, int count, CallbackInfo ci){
-//        UsefulGoldMod.LOGGER.info("Picked up: {}", item);
-//
-//    }
-
 }
