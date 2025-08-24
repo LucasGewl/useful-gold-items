@@ -1,5 +1,6 @@
 package ca.usefulgold;
 
+import ca.usefulgold.components.UsefulGoldComponents;
 import ca.usefulgold.effects.UsefulGoldEffects;
 import ca.usefulgold.items.UsefulGoldItems;
 import net.fabricmc.api.ModInitializer;
@@ -26,5 +27,6 @@ public class UsefulGoldMod implements ModInitializer {
 		// initialize stuff
 		UsefulGoldItems.registerItems();
 		UsefulGoldEffects.registerEffects();
+		UsefulGoldComponents.registerComponents();
 	}
 }

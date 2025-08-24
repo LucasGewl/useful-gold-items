@@ -8,6 +8,7 @@ import net.minecraft.entity.damage.DamageSource;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerInventory;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.registry.tag.DamageTypeTags;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
@@ -28,10 +29,11 @@ public abstract class VitalityRingDeathProtectionMixin {
             if (thisObject instanceof ServerPlayerEntity){
                 PlayerInventory inventory = ((ServerPlayerEntity) thisObject).getInventory();
                 for (int i = 0; i < inventory.size(); i++){
-                    Item curr_item = inventory.getStack(i).getItem();
+                    ItemStack curr_item_stack = inventory.getStack(i);
+                    Item curr_item = curr_item_stack.getItem();
 
                     if (curr_item instanceof VitalityRing){
-                        ((VitalityRing) curr_item).prevent_death();
+                        ((VitalityRing) curr_item).prevent_death(curr_item_stack);
 //                        UsefulGoldMod.LOGGER.info("Should prevent death");
                     }
                 }

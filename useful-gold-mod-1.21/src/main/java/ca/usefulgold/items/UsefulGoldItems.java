@@ -1,6 +1,7 @@
 package ca.usefulgold.items;
 
 import ca.usefulgold.UsefulGoldMod;
+import ca.usefulgold.components.UsefulGoldComponents;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
 import net.minecraft.registry.RegistryKey;
@@ -18,11 +19,7 @@ public class UsefulGoldItems {
         return Items.register(registryKey, factory, settings);
     }
 
-    // .attributeModifiers(AttributeModifiersComponent.builder()
-    //            .add(EntityAttributes.MAX_HEALTH, new EntityAttributeModifier(Identifier.of(UsefulGoldMod.MOD_ID, "max_health_modifier"), EquipmentConstants.VITALITY_RING_HP_AMOUNT, EntityAttributeModifier.Operation.ADD_VALUE),
-    //                    AttributeModifierSlot.ANY).build())
-    // Above is to add the max hp attreibute modifier to the item
-    public static final Item VITALITY_RING = register("vitality_ring", VitalityRing::new, new Item.Settings().maxCount(1));
+    public static final Item VITALITY_RING = register("vitality_ring", VitalityRing::new, new Item.Settings().maxCount(1).component(UsefulGoldComponents.CURR_VITALITY_COMPONENT, 5));
 
     public static void registerItems(){
         UsefulGoldMod.LOGGER.info("Registering items for {}", UsefulGoldMod.MOD_ID);

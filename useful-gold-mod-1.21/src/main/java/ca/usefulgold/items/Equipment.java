@@ -1,8 +1,14 @@
 package ca.usefulgold.items;
 
 import ca.usefulgold.UsefulGoldMod;
+import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.tooltip.TooltipType;
+import net.minecraft.text.Text;
+
+import java.util.function.Consumer;
 
 public abstract class Equipment extends Item {
     private boolean buff_applied = false;
@@ -28,8 +34,8 @@ public abstract class Equipment extends Item {
         this.holder = player;
     }
 
-    public void putBuffOnPlayer(PlayerEntity holder){
-        this.applyBuff(holder);
+    public void putBuffOnPlayer(PlayerEntity holder, ItemStack curr_item_stack){
+        this.applyBuff(holder, curr_item_stack);
         this.set_holder(holder);
         this.set_buff_applied_value(true);
     }
@@ -41,7 +47,7 @@ public abstract class Equipment extends Item {
         this.set_buff_applied_value(false);
     }
 
-    public abstract void applyBuff(PlayerEntity holder);
+    public abstract void applyBuff(PlayerEntity holder, ItemStack curr_item_stack);
     public abstract void tickBuff();
     public abstract void removeBuff(PlayerEntity holder);
 
